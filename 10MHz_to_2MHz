@@ -1,0 +1,68 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company:
+// Engineer:
+//
+// Create Date: 05/29/2026 08:59:50 PM
+// Design Name:
+// Module Name: practice
+// Project Name:
+// Target Devices:
+// Tool Versions:
+// Description:
+//
+// Dependencies:
+//
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+//
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module practice(
+    output Y,
+    input clk,
+    input rst
+    );
+   
+    reg Y1, Y2;
+    integer count1,count2;
+    always @(posedge clk or posedge rst) begin
+        if  (rst) begin
+            Y1 <= 0;
+            count1 <=0;
+        end else
+        if (count1 == 4)begin
+            count1 <= 0;
+        end
+        else if (count1 < 2) begin
+            Y1 <= 1;
+            count1 <= count1+1; end
+        else begin
+            Y1 <= 0;
+            count1<= count1+1; end
+ 
+    end
+   
+   
+   
+        always @(negedge clk or posedge rst) begin
+        if  (rst) begin
+            Y2 <= 0;
+            count2 <=0;
+        end else
+        if (count2 == 4)begin
+            count2 <= 0;
+        end
+        else if (count2 < 2) begin
+            Y2 <= 1;
+            count2 <= count2+1; end
+        else begin
+            Y2 <= 0;
+            count2<= count2+1; end
+    end
+   
+    assign Y = Y1 | Y2;
+   
+endmodule
